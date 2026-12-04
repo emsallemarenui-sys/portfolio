@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arenui · Vidéo, image, réseaux sociaux</title>
+<meta name="description" content="Films, reels et visuels pour une dizaine de marques, entre Tahiti et Barcelone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0d'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23ecebe6'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arenui · Vidéo, image, réseaux sociaux">
+<meta property="og:description" content="Films, reels et visuels pour une dizaine de marques, entre Tahiti et Barcelone.">
+<meta property="og:image" content="https://emsallemarenui-sys.github.io/portfolio/thumb.jpg">
+<meta property="og:url" content="https://emsallemarenui-sys.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Mode « Experience » : le travail mène, l'interface s'efface.
+   Fond encre chaude, texte ivoire, aucune couleur d'accent : les images apportent la couleur.
+   Instrument Serif pour les titres, Inter pour le reste. Une seule entrée animée (le haut de page),
+   un zoom discret au survol, une visionneuse plein écran pour lire avec le son. */
+:root{
+ --bg:#0e0e0d; --ink:#ecebe6; --mute:#8c8a83; --line:#262624; --tile:#171716;
+ --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+ --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+
+/* Barre du haut */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.mark{font-family:var(--serif);font-size:24px;letter-spacing:.01em}
+.top nav{display:flex;gap:clamp(16px,3vw,36px);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.top nav a{position:relative;padding:12px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.top nav a:hover{color:var(--ink)}
+.top nav a:hover::after{transform:scaleX(1)}
+
+/* Ouverture */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:end;min-height:calc(100svh - 60px);padding-block:clamp(40px,8vh,96px)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 28px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.5vw,168px);line-height:.9;letter-spacing:-.02em;margin:0}
+h1 em{color:var(--mute)}
+.intro{max-width:34ch;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#c9c7bf;margin:36px 0 0}
+.hero figure{margin:0;position:relative;aspect-ratio:9/16;max-height:78svh;justify-self:end;width:100%;max-width:420px;overflow:hidden;background:var(--tile)}
+.hero figure video{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fffc;text-shadow:0 1px 8px #0008}
+[data-enter]{animation:enter 1.1s var(--ease) both}
+[data-enter="2"]{animation-delay:.12s}[data-enter="3"]{animation-delay:.24s}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Titres de section */
+section{padding-block:clamp(72px,11vw,150px)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:clamp(36px,5vw,64px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.015em;margin:0}
+.count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* Films */
+.films{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,28px) clamp(12px,1.6vw,24px)}
+.film{all:unset;cursor:pointer;display:block}
+.film.wide{grid-column:span 2}
+.film .frame{display:block;position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--tile)}
+.film.wide .frame{aspect-ratio:auto;height:100%}
+.film.wide{display:flex;flex-direction:column}
+.film.wide .frame{flex:1;min-height:0}
+.film .frame img,.film .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .4s}
+.film .frame video{opacity:0}
+.film.live .frame video{opacity:1}
+.film:hover .frame img,.film:hover .frame video{transform:scale(1.025)}
+.film:focus-visible .frame{outline:1px solid var(--ink);outline-offset:4px}
+.meta{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:13px}
+.meta b{font-weight:500}
+.meta span{color:var(--mute);text-align:right}
+
+/* Images */
+.client{display:grid;grid-template-columns:minmax(0,.28fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.client:first-of-type{border-top:0;padding-top:0}
+.client h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin:0}
+.client p{color:var(--mute);font-size:13px;margin:8px 0 0;letter-spacing:.02em}
+.strip{display:flex;gap:clamp(8px,1vw,14px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{all:unset;cursor:zoom-in;flex:none;scroll-snap-align:start;overflow:hidden;background:var(--tile)}
+.strip img,.strip video{display:block;height:clamp(240px,26vw,380px);width:auto;aspect-ratio:auto;transition:transform .7s var(--ease)}
+.strip video{aspect-ratio:4/5}
+.strip button:hover img,.strip button:hover video{transform:scale(1.025)}
+.client .credit{margin-top:14px;font-size:12px;font-style:italic;color:var(--mute);opacity:.85}
+.strip button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+/* Approche */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.notes h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);margin:0 0 10px;line-height:1.1}
+.notes p{color:#bdbbb3;margin:0;max-width:36ch}
+.notes .n{font-size:12px;color:var(--mute);letter-spacing:.14em;margin-bottom:18px;display:block}
+
+/* Contact */
+.contact h2{font-size:clamp(48px,9vw,140px)}
+.contact .line{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;font-size:15px}
+.contact .line a{border-bottom:1px solid var(--mute);padding-bottom:2px;transition:border-color .3s}
+.contact .line a:hover{border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:var(--mute);line-height:1.7}
+
+/* Visionneuse */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100svh;margin:0;color:var(--ink)}
+dialog::backdrop{background:#000e}
+dialog[open]{display:grid;place-items:center;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage{max-width:94vw;max-height:88svh;display:grid;place-items:center}
+.stage video,.stage img{max-width:94vw;max-height:84svh;width:auto;height:auto}
+.cap{margin-top:12px;font-size:13px;color:var(--mute);text-align:center}
+.close{position:fixed;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14;color:var(--ink);font-size:22px;cursor:pointer;transition:background .2s,transform .15s}
+.close:hover{background:#ffffff26}.close:active{transform:scale(.94)}
+
+@media (max-width:1000px){
+ .notes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);align-items:start;min-height:auto}
+ .hero figure{justify-self:start;max-width:none;max-height:none}
+ .films{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .film.wide .frame{aspect-ratio:16/9;height:auto;flex:none}
+ .client{grid-template-columns:minmax(0,1fr)}
+ .top nav a:nth-child(3){display:none}
+ .meta{flex-direction:column;gap:0}.meta span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="mark" href="#">Arenui</a>
+  <nav aria-label="Sections"><a href="#films">Films</a><a href="#images">Images</a></nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow" data-enter>Tahiti · Barcelone · 2026</p>
+   <h1 data-enter="2">Vidéo, image<br><em>&amp;</em> réseaux sociaux</h1>
+   <p class="intro" data-enter="3">Reels, récaps d'événements, interviews et visuels pour une dizaine de marques, entre Tahiti et Barcelone, tournés, montés et pensés pour Instagram, TikTok et Facebook.</p>
+  </div>
+  <figure data-enter="3">
+   <video src="v/boutique.mp4" poster="v/boutique.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Extrait du reel Focus boutique pour Kaūa&#39;a"></video>
+   <figcaption>Kaūa&#39;a · Focus boutique</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="films">
+ <div class="wrap">
+  <div class="sh"><h2>Films</h2><span class="count" id="nfilms"></span></div>
+  <div class="films" id="grid"></div>
+ </div>
+</section>
+
+<section id="images">
+ <div class="wrap">
+  <div class="sh"><h2>Images</h2><span class="count">Carrousels · stories · photo</span></div>
+  <div id="sets"></div>
+ </div>
+</section>
+
+
+</main>
+
+
+<dialog id="viewer" aria-label="Visionneuse">
+ <button class="close" aria-label="Fermer">×</button>
+ <div><div class="stage" id="stage"></div><p class="cap" id="cap"></p></div>
+</dialog>
+
+<script>
+{
+// [fichier, marque, titre, format large ?]
+const FILMS=[
+ ["matarii","Kaūa'a","Matari'i Nia"],
+ ["kyo","Kyo Bowl","Commande bureau"],
+ ["eleuthera","Eleuthera","Permis bateau"],
+ ["boutique","Kaūa'a","Focus boutique"],
+ ["interro","Patrimonia","L'interro"],
+ ["vaipoopoo","Poke Bar Vaipoopoo","Une journée au poke bar"],
+ ["lunch","Poke Bar Vaima","Lunch ? Ok"],
+ ["taravao","Poke Bar Taravao","Focus breakfast"],
+ ["heiva","Ville de Punaauia","Heiva Taravana"],
+ ["pietro","Pietro Tahiti","Pizzeria Pietro"]
+];
+// [marque, ce que c'est, images]
+const SETS=[
+ ["Barcelona Local Experiences","Barcelone · Girona · Costa Brava",["ble1","ble2","ble3","ble4","ble5","ble6"]],
+ ["CastleXperience","Montserrat · Oller del Mas",["cx1","cx2","cx3","cx4","cx5","cx6"]],
+ ["Hoa Music Festival","Carrousel · remerciements",["hmf1","tript1","tript2","tript3"],"Montage · photographies Marmote"],
+ ["Robert Wan","Fermes perlières de Marutea",["marutea1","marutea2","marutea3","marutea4"],"Montage · photographies fournies par Robert Wan"],
+ ["Poke Bar Vaipoopoo","Focus smoothie · nos fournisseurs · brunch",["v:smoothie11","v:smoothie12","fourn1","fourn2","fourn3","fourn4","brunch1","brunch2"]],
+ ["Poke Bar Vaima","Focus poke · la bringue",["poke1","poke2","bringue2"]],
+ ["EVOLVE","Packshot de Noël · Black Week",["evolve2","blackweek"]],
+ ["Pietro Tahiti","Shooting",["pietro1","pietro2","pietro3","pietro4"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("nfilms").textContent=FILMS.length+" pièces";
+document.getElementById("grid").innerHTML=FILMS.map(([f,m,t,w])=>
+ `<button class="film${w?" wide":""}" data-f="${f}" data-cap="${esc(m)} — ${esc(t)}" aria-label="Lire ${esc(t)}, ${esc(m)}">
+   <span class="frame"><img src="v/${f}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="v/${f}.mp4"></video></span>
+   <span class="meta"><b>${esc(t)}</b><span>${esc(m)}</span></span>
+  </button>`).join("");
+document.getElementById("sets").innerHTML=SETS.map(([m,d,imgs,cr])=>
+ `<div class="client"><div><h3>${esc(m)}</h3><p>${esc(d)}</p>${cr?`<p class="credit">${esc(cr)}</p>`:""}</div>
+  <div class="strip">${imgs.map(i=>{const v=i.startsWith("v:"),n=v?i.slice(2):i,c=esc(m)+" — "+esc(d)+(cr?" · "+esc(cr):"");
+   return `<button data-img="${n}"${v?' data-vid="1"':""} data-cap="${c}" aria-label="Agrandir, ${esc(m)}">${v
+    ?`<video src="img/${n}.mp4" poster="img/${n}.jpg" muted loop playsinline autoplay preload="metadata"></video>`
+    :`<img src="img/${n}.jpg" alt="${esc(m)}, ${esc(d)}">`}</button>`}).join("")}</div></div>`).join("");
+
+// Aperçu muet au survol (souris uniquement)
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(fine) document.querySelectorAll(".film").forEach(b=>{
+ const v=b.querySelector("video");
+ b.addEventListener("mouseenter",()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>b.classList.add("live")).catch(()=>{})});
+ b.addEventListener("mouseleave",()=>{v.pause();b.classList.remove("live")});
+});
+
+// Visionneuse
+const dlg=document.getElementById("viewer"),stage=document.getElementById("stage"),cap=document.getElementById("cap");
+const open=(html,c)=>{stage.innerHTML=html;cap.textContent=c;dlg.showModal()};
+document.addEventListener("click",e=>{
+ const f=e.target.closest(".film"),i=e.target.closest("[data-img]");
+ if(f) open(`<video src="v/${f.dataset.f}.mp4" poster="v/${f.dataset.f}.jpg" controls autoplay playsinline></video>`,f.dataset.cap);
+ else if(i) open(i.dataset.vid?`<video src="img/${i.dataset.img}.mp4" poster="img/${i.dataset.img}.jpg" muted loop autoplay playsinline></video>`:`<img src="img/${i.dataset.img}.jpg" alt="">`,i.dataset.cap);
+});
+const shut=()=>{dlg.close()};
+dlg.querySelector(".close").addEventListener("click",shut);
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});
+dlg.addEventListener("close",()=>{stage.innerHTML=""});
+
+// Filet sous la barre une fois qu'on a défilé
+const top=document.getElementById("top");
+addEventListener("scroll",()=>top.classList.toggle("scrolled",scrollY>8),{passive:true});
+}
+</script>
+</body>
+</html>
